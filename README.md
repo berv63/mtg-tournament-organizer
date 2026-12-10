@@ -2,13 +2,11 @@
 
 Organize Magic The Gathering, MTG, tournaments and keep track of the results.
 
-To run
+GitHub Actions builds a private image (`ghcr.io/berv63/mtg-tournament-organizer`) on every push to `master`, and [github-sync](https://github.com/berv63/github-sync) installs and updates it on the server, so no checkout is needed there.
 
-`docker compose up -d`
+It is served at `https://mtg.berv.us` by the shared Caddy edge proxy ([berv63/caddy](https://github.com/berv63/caddy)). The container publishes no ports of its own.
 
-It is served at `https://mtg.berv.us` by the shared Caddy edge proxy ([berv63/caddy](https://github.com/berv63/caddy)), which must be running first because it creates the `caddy` network. The container publishes no ports of its own.
-
-The image is built from the `Dockerfile` (Vite build, served by nginx:alpine). After changing the code, rebuild with `docker compose up -d --build`.
+The image is built from the `Dockerfile` (Vite build, served by nginx:alpine). To build and run it locally: `docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build`.
 
 ## Development
 

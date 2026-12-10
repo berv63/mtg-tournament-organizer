@@ -7,7 +7,9 @@ name: mtg-tournament-organizer
 services:
   web:
     # Multi-stage build: Vite builds the React app, nginx:alpine serves dist/.
-    build: .
+    # Published by .github/workflows/docker-publish.yml. github-sync sets IMAGE_TAG
+    # (sha-<commit>) when it deploys; defaults to latest.
+    image: ghcr.io/berv63/mtg-tournament-organizer:${IMAGE_TAG:-latest}
     restart: unless-stopped
     # Not published to the host; only Caddy can reach it.
     networks:
